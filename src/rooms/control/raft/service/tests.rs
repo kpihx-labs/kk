@@ -1106,8 +1106,10 @@ mod consent {
 
     #[tokio::test]
     async fn delayed_availability_cannot_outlive_room_registration() {
+        // macOS CI runners can stall QUIC setup well past the inner 8s
+        // deadlines; bound the whole fixture generously without relaxing them.
         tokio::time::timeout(
-            DEADLINE * 4,
+            DEADLINE * 8,
             tokio::task::LocalSet::new().run_until(async {
                 let root = private_fixture_root();
                 let (control, alice, bob, room) = fixture(root.path()).await;
