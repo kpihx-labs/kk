@@ -35,9 +35,8 @@ rustdoc-args = [
 targets = []
 
 [dependencies.curve25519-dalek]
-version = "4"
+version = "5.1"
 features = [
-    "rand_core",
     "zeroize",
 ]
 optional = true

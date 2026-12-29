@@ -36,6 +36,7 @@ age = { version = "0.12.1", default-features = false, features = ["armor", "asyn
 axum = { version = "0.8.9", default-features = false, features = ["http1", "json", "query", "tokio", "ws"] }
 bip39 = { version = "3.0.0", default-features = false, features = ["std"] }
 chacha20poly1305 = "0.10"
+chrono = { version = "=0.4.46", path = "third_party/overrides/chrono-0.4.46" }
 clap = { version = "4.6.7", default-features = false, features = ["std", "derive", "help", "usage", "error-context"] }
 dirs = "7.0.0"
 flate2 = { version = "1.1.10", default-features = false, features = ["rust_backend"] }
@@ -50,14 +51,14 @@ openmls_basic_credential = "0.6.0"
 openmls_libcrux_crypto = "0.4.0"
 openmls_sqlite_storage = "0.3.0"
 openmls_traits = "0.6.0"
-openraft = { version = "0.9.25", default-features = false, features = ["serde", "storage-v2"] }
+openraft = { version = "0.9.26", default-features = false, features = ["serde", "storage-v2"] }
 qrcode = { version = "0.14.1", default-features = false, features = ["svg"] }
 quinn = { version = "0.11.12", default-features = false, features = ["runtime-tokio", "rustls-ring"] }
 quircs = "0.10.3"
 rcgen = { version = "0.14.10", default-features = false, features = ["ring"] }
 ring = "0.17.14"
-rusqlite = { version = "0.37", features = ["bundled", "limits"] }
-rustls = { version = "0.23.46", default-features = false, features = ["ring", "std"] }
+rusqlite = { version = "=0.37.0", path = "third_party/overrides/rusqlite-0.37.0", features = ["bundled", "limits"] }
+rustls = { version = "=0.23.47", default-features = false, features = ["ring", "std"] }
 serde = { version = "1.0.229", features = ["derive"] }
 serde_json = "1.0.154"
 sha2 = "0.11.1"
@@ -73,7 +74,7 @@ zeroize = { version = "1.9.1", features = ["derive"] }
 zip = { version = "9.1.3", default-features = false, features = ["deflate-flate2"] }
 
 [target."cfg(unix)".dependencies]
-rustix = { version = "1.1.5", features = ["event", "fs", "net", "pipe", "process", "termios"] }
+rustix = { version = "1.1.7", features = ["event", "fs", "net", "pipe", "process", "termios"] }
 
 [target.'cfg(target_vendor = "apple")'.dependencies]
 nix = { version = "=0.31.3", path = "third_party/overrides/nix-0.31.3", default-features = false, features = ["process"] }
@@ -99,3 +100,5 @@ hax-lib-macros = { path = "third_party/overrides/hax-lib-macros-0.3.7" }
 opaque-ke = { path = "third_party/overrides/opaque-ke-4.0.1" }
 voprf = { path = "third_party/overrides/voprf-0.5.0" }
 elliptic-curve = { path = "third_party/overrides/elliptic-curve-xmd" }
+rusqlite = { path = "third_party/overrides/rusqlite-0.37.0" }
+chrono = { path = "third_party/overrides/chrono-0.4.46" }

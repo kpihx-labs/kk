@@ -45,6 +45,7 @@ fn validate_owner(file: &File, owner: &Sid) -> Result<()> {
     }
 }
 
+#[cfg_attr(not(kk_overrides), expect(dead_code))]
 pub(crate) fn validate_security(
     snapshot: &win_authorization_sys::SecuritySnapshot,
     owner: &Sid,
@@ -125,6 +126,7 @@ pub struct ProtectedDirectory {
 }
 
 impl ProtectedDirectory {
+    #[cfg_attr(not(kk_overrides), expect(dead_code))]
     pub(crate) fn owner(&self) -> &Sid {
         &self.owner
     }

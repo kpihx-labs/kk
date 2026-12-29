@@ -73,6 +73,7 @@ path = "tests/unc_current_directory.rs"
 version = "0.1.0"
 
 [features]
+default = ["tokio-pipe"]
 tokio-pipe = ["dep:tokio"]
 
 [dependencies.tokio]

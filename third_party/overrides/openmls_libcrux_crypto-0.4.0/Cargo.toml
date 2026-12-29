@@ -93,7 +93,7 @@ version = "0.8"
 version = "0.0.10"
 
 [dependencies.libcrux-ecdsa]
-version = "0.0.9"
+version = "0.0.10"
 features = ["rand"]
 
 [dependencies.libcrux-ed25519]
@@ -107,8 +107,8 @@ version = "0.0.9"
 version = "0.0.9"
 
 [dependencies.libcrux-hmac-drbg]
-version = "0.0.2"
-features = ["rand"]
+version = "0.0.4"
+features = ["sys_rng"]
 
 [dependencies.libcrux-ml-dsa]
 version = "0.0.11"

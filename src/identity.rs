@@ -59,13 +59,25 @@ pub struct Identity {
     pub(crate) key: PrivateKeyDer<'static>,
 }
 
+/// Generate an explicit P-256 PKCS#8 identity; rcgen's default algorithm may
+/// change between releases, while room signing requires P-256 SHA-256 ASN.1.
+fn generate_p256() -> Result<rcgen::CertifiedKey<rcgen::KeyPair>> {
+    let signing_key = rcgen::KeyPair::generate_for(&rcgen::PKCS_ECDSA_P256_SHA256)
+        .map_err(|_| Error::Identity("certificate generation failed"))?;
+    let params = rcgen::CertificateParams::new(vec![config::TLS_NAME.to_owned()])
+        .map_err(|_| Error::Identity("certificate generation failed"))?;
+    let cert = params
+        .self_signed(&signing_key)
+        .map_err(|_| Error::Identity("certificate generation failed"))?;
+    Ok(rcgen::CertifiedKey { cert, signing_key })
+}
+
 impl Identity {
     /// Create a new private identity directory. Never replaces existing state.
     #[cfg(unix)]
     pub fn create(directory: &Path) -> Result<Self> {
         let directory = unix::Directory::create(directory)?;
-        let generated = rcgen::generate_simple_self_signed(vec![config::TLS_NAME.to_owned()])
-            .map_err(|_| Error::Identity("certificate generation failed"))?;
+        let generated = generate_p256()?;
         let certificate = generated.cert.der().to_vec();
         let key = PrivatePkcs8KeyDer::from(generated.signing_key.serialize_der());
         // A partial failure leaves a private directory, never a silently regenerated key.
@@ -115,8 +127,7 @@ impl Identity {
         leaf: &std::ffi::OsStr,
     ) -> Result<Self> {
         let directory = parent.create_child(leaf)?;
-        let generated = rcgen::generate_simple_self_signed(vec![config::TLS_NAME.to_owned()])
-            .map_err(|_| Error::Identity("certificate generation failed"))?;
+        let generated = generate_p256()?;
         let certificate = generated.cert.der().to_vec();
         let key = PrivatePkcs8KeyDer::from(generated.signing_key.serialize_der());
         let mut private = directory.create_private_file(std::ffi::OsStr::new("private-key.der"))?;

@@ -19,9 +19,17 @@
         "src/snapshot.rs": "dca457b232f83f11f34cda9f36180ea96964b3146a5a9f6f5881cefc779b9c3e",
         "src/token.rs": "660f5b04432997ffd9ce0e2b15fd70def1308254c00bf17e8c55801c05d0dad4"
       },
-      "required_notices": ["LICENSE"],
+      "required_notices": [
+        "LICENSE"
+      ],
       "license_git_blob": "4116f5bcf5de4a20ab000cf730db58d7746595a3",
-      "changes": ["Owned typed SID/owner/control/DACL/ACE snapshot from one security descriptor, without SDDL comparison", "Bounded effective thread/process token SID capture; only ERROR_NO_TOKEN permits process-token fallback", "Explicit protected owner-only creation descriptor", "Exact upstream root MIT notice copied into the package", "Scoped named-pipe client impersonation copies the connected token SID and restores the exact prior thread token; restore failure aborts"]
+      "changes": [
+        "Owned typed SID/owner/control/DACL/ACE snapshot from one security descriptor, without SDDL comparison",
+        "Bounded effective thread/process token SID capture; only ERROR_NO_TOKEN permits process-token fallback",
+        "Explicit protected owner-only creation descriptor",
+        "Exact upstream root MIT notice copied into the package",
+        "Scoped named-pipe client impersonation copies the connected token SID and restores the exact prior thread token; restore failure aborts"
+      ]
     },
     "windows-namespace-request-sys@0.5.1": {
       "repository": "https://github.com/MikeGrier/windows-threadpool-sys",
@@ -34,16 +42,27 @@
       "sdk_target": "cfg(windows)",
       "upstream_tree_sha256": "2e50aa95fad62e638de81c801e4b9df62b96b142f3ffea4281168911bb85e942",
       "reviewed_files": {
-        "Cargo.toml": "7ae607c8f7906e4f3ef8a3f150701556c723120ed5ce98dd0e4d7f1f01505940",
+        "Cargo.toml": "fecbabe5c0031b2072c78c14218b91c85657043a734eeb884d142b12ce0f1105",
         "LICENSE": "024e03f0f6660e4a505ee9adeb7bfd4d58c571a31c0835728fd786da5f0422b0",
         "src/lib.rs": "5b7e428f341d18f947c3b46cb19a93d7bfe29fd191bebb9d2a7db3c59478e627",
         "src/create_relative.rs": "cee4b12abd1edca7d24c7c62cf01e98dadfea32086f78f70e514567632ef062a",
         "src/private_pipe.rs": "c20d6ab769f835a07e8cbc29c57def253281aaa71dc1d8ccdbdc5cc568595b09",
         "src/rename_relative.rs": "d180c54775720b4ff6abe92f69ded7d33e6bdcbfd9ac12ba69dd036be98be2cd"
       },
-      "required_notices": ["LICENSE"],
+      "required_notices": [
+        "LICENSE"
+      ],
       "license_git_blob": "4116f5bcf5de4a20ab000cf730db58d7746595a3",
-      "changes": ["Exclusive NtCreateFile directory creation relative to a retained filesystem parent handle; no DOS-path bootstrap", "Creation-time owned security descriptor and reparse refusal; regular files keep no write/delete sharing while retained directory handles permit metadata sharing required for internal no-replace publication", "Owned native return handle and pending-IO status lifetime retained through completion", "Direct sibling path dependency propagates the authorization extension", "Exact upstream root MIT notice copied into the package", "Synchronous regular-file typestate; exclusive creation and existing read-only opens relative to directory handles", "No-replace NtSetInformationFile rename from retained source to retained target directory; native buffers/target retained through completion", "Opt-in Tokio private named-pipe delivery: first/sole local instance, explicit creation DACL, remote-client refusal, server/client handle security snapshots and scoped client SID authentication"]
+      "changes": [
+        "Exclusive NtCreateFile directory creation relative to a retained filesystem parent handle; no DOS-path bootstrap",
+        "Creation-time owned security descriptor and reparse refusal; regular files keep no write/delete sharing while retained directory handles permit metadata sharing required for internal no-replace publication",
+        "Owned native return handle and pending-IO status lifetime retained through completion",
+        "Direct sibling path dependency propagates the authorization extension",
+        "Exact upstream root MIT notice copied into the package",
+        "Synchronous regular-file typestate; exclusive creation and existing read-only opens relative to directory handles",
+        "No-replace NtSetInformationFile rename from retained source to retained target directory; native buffers/target retained through completion",
+        "Opt-in Tokio private named-pipe delivery: first/sole local instance, explicit creation DACL, remote-client refusal, server/client handle security snapshots and scoped client SID authentication"
+      ]
     },
     "openmls@0.9.2": {
       "repository": "https://github.com/openmls/openmls",
@@ -65,20 +84,129 @@
         "src/messages/mod.rs": "cb05725491b3361001389209d694a10ac117b45e1d7d915cec15e36af275fa60",
         "src/messages/proposals_in.rs": "5ca32ea64f54abd77ac6f662f9a5cc09da2796eeb61577064e3455d1dec9bff3"
       },
-      "required_notices": ["licenses/openmls-openmls-8a8f83b4b61f/LICENSE"],
-      "changes": ["Separate fresh lifetime validation from explicit committed-replay validation; all signature, protocol, extension and key checks retained", "Original fresh-validation entry point and cryptographic primitives unchanged"]
+      "required_notices": [
+        "licenses/openmls-openmls-8a8f83b4b61f/LICENSE"
+      ],
+      "changes": [
+        "Separate fresh lifetime validation from explicit committed-replay validation; all signature, protocol, extension and key checks retained",
+        "Original fresh-validation entry point and cryptographic primitives unchanged"
+      ]
     },
-    "nix@0.31.3": {"repository": "https://github.com/nix-rust/nix", "revision": "b5933ca178802b558a667514f717a86b3a1cedcc", "registry_version": "0.31.3", "changes": ["Check positive POSIX spawn error numbers in attribute/file-action wrappers, including initialization", "Avoid dropping destroyed objects after failed reinitialization; upstream unsafe blocks unchanged"]},
-    "age@0.12.1": {"repository": "https://github.com/str4d/rage", "revision": "b5b68c4f4f7ea5c368bc060f6fe0237549c3a13f", "changes": ["CLI helper feature gate"]},
-    "age-core@0.12.0": {"repository": "https://github.com/str4d/rage", "revision": "b5b68c4f4f7ea5c368bc060f6fe0237549c3a13f", "changes": []},
-    "openmls_basic_credential@0.6.0": {"repository": "https://github.com/openmls/openmls", "revision": "be248d4b1306d87a641ce24ed0ffcab2b27967f6", "changes": []},
-    "openmls_libcrux_crypto@0.4.0": {"repository": "https://github.com/openmls/openmls", "revision": "be248d4b1306d87a641ce24ed0ffcab2b27967f6", "changes": []},
-    "openmls_traits@0.6.0": {"repository": "https://github.com/openmls/openmls", "revision": "be248d4b1306d87a641ce24ed0ffcab2b27967f6", "changes": []},
-    "i18n-config@0.4.8": {"repository": "https://github.com/kellpossible/cargo-i18n", "revision": "10e345470d97c9cffb3bc611182f595ad93251bf", "changes": []},
-    "hax-lib-macros@0.3.7": {"repository": "https://github.com/hacspec/hax", "revision": "d8b5b3d3b666fee8943a351445d2b680105e8ea3", "changes": ["proc-macro-error3 with syn2-error; seven crate-name references"]},
-    "opaque-ke@4.0.1": {"repository": "https://github.com/facebook/opaque-ke", "registry_version": "4.0.1", "changes": ["Remove legacy NIST adapter", "Own generic-array zeroize feature", "Gate unused signature helper"]},
-    "voprf@0.5.0": {"repository": "https://github.com/facebook/voprf", "registry_version": "0.5.0", "changes": ["Remove legacy NIST adapter and blanket ciphersuite", "Explicit lifetime annotation"]},
-    "elliptic-curve@0.13.8+kk.xmd.1": {"repository": "https://github.com/RustCrypto/traits", "revision": "5ddf0f52f07f65f319ffd423c52e696406924d90", "registry_version": "0.13.8", "changes": ["Unchanged expansion-only source subset", "Module re-exports and maintained error type; no legacy arithmetic"]}
+    "nix@0.31.3": {
+      "repository": "https://github.com/nix-rust/nix",
+      "revision": "b5933ca178802b558a667514f717a86b3a1cedcc",
+      "registry_version": "0.31.3",
+      "changes": [
+        "Check positive POSIX spawn error numbers in attribute/file-action wrappers, including initialization",
+        "Avoid dropping destroyed objects after failed reinitialization; upstream unsafe blocks unchanged"
+      ]
+    },
+    "age@0.12.1": {
+      "repository": "https://github.com/str4d/rage",
+      "revision": "b5b68c4f4f7ea5c368bc060f6fe0237549c3a13f",
+      "changes": [
+        "CLI helper feature gate"
+      ]
+    },
+    "age-core@0.12.0": {
+      "repository": "https://github.com/str4d/rage",
+      "revision": "b5b68c4f4f7ea5c368bc060f6fe0237549c3a13f",
+      "changes": []
+    },
+    "openmls_basic_credential@0.6.0": {
+      "repository": "https://github.com/openmls/openmls",
+      "revision": "be248d4b1306d87a641ce24ed0ffcab2b27967f6",
+      "changes": []
+    },
+    "openmls_libcrux_crypto@0.4.0": {
+      "repository": "https://github.com/openmls/openmls",
+      "revision": "be248d4b1306d87a641ce24ed0ffcab2b27967f6",
+      "changes": []
+    },
+    "openmls_traits@0.6.0": {
+      "repository": "https://github.com/openmls/openmls",
+      "revision": "be248d4b1306d87a641ce24ed0ffcab2b27967f6",
+      "changes": []
+    },
+    "i18n-config@0.4.8": {
+      "repository": "https://github.com/kellpossible/cargo-i18n",
+      "revision": "10e345470d97c9cffb3bc611182f595ad93251bf",
+      "changes": []
+    },
+    "hax-lib-macros@0.3.7": {
+      "repository": "https://github.com/hacspec/hax",
+      "revision": "d8b5b3d3b666fee8943a351445d2b680105e8ea3",
+      "changes": [
+        "proc-macro-error3 with syn2-error; seven crate-name references"
+      ]
+    },
+    "opaque-ke@4.0.1": {
+      "repository": "https://github.com/facebook/opaque-ke",
+      "registry_version": "4.0.1",
+      "changes": [
+        "Remove legacy NIST adapter",
+        "Own generic-array zeroize feature",
+        "Gate unused signature helper"
+      ]
+    },
+    "voprf@0.5.0": {
+      "repository": "https://github.com/facebook/voprf",
+      "registry_version": "0.5.0",
+      "changes": [
+        "Remove legacy NIST adapter and blanket ciphersuite",
+        "Explicit lifetime annotation"
+      ]
+    },
+    "elliptic-curve@0.13.8+kk.xmd.1": {
+      "repository": "https://github.com/RustCrypto/traits",
+      "revision": "5ddf0f52f07f65f319ffd423c52e696406924d90",
+      "registry_version": "0.13.8",
+      "changes": [
+        "Unchanged expansion-only source subset",
+        "Module re-exports and maintained error type; no legacy arithmetic"
+      ]
+    },
+    "rusqlite@0.37.0": {
+      "repository": "https://github.com/rusqlite/rusqlite",
+      "revision": "44e0ef965580b94d59c5dfe8874b57ab5993a8f7",
+      "registry_version": "0.37.0",
+      "path_in_vcs": "",
+      "directory": "rusqlite-0.37.0",
+      "upstream_tree_sha256": "5ee59065186806b8c2c6cdc31a0b7ea49dca3a58f929d8ad37b15cfc34b5f405",
+      "reviewed_files": {
+        "Cargo.toml": "f6226f3d8b5748c54b02645c26b1c5dbedf87d3851815099dea13193c6a56135",
+        "LICENSE": "c10c1f27337546471e5f7e4e97fdd398b35b9d4e126115dcd22de8d8e65abf6f"
+      },
+      "required_notices": [
+        "LICENSE"
+      ],
+      "changes": [
+        "Upgrade bundled libsqlite3-sys to 0.39.x so bundled SQLite includes the RUSTSEC-2026-0459 fix"
+      ],
+      "sdk_dependency": "rusqlite",
+      "license_git_blob": "08c660f5be514958a1179ccadf63a1f488807aa1"
+    },
+    "chrono@0.4.46": {
+      "repository": "https://github.com/sadco-io/sad-chrono",
+      "revision": "c329755ab3a256591af8bf90ab1586ae3556fa77",
+      "registry_version": "0.4.46",
+      "path_in_vcs": "",
+      "directory": "chrono-0.4.46",
+      "upstream_tree_sha256": "baf213146667c80cb4514443c67f10d3b09b2b57cdfac22dd851c4255a4b891f",
+      "reviewed_files": {
+        "Cargo.toml": "ae14f199fd8d0becf953c000f483231699c9a472230d6ddc7e157c8d61ff3ac6",
+        "src/lib.rs": "819157ede6f00c17e416a93e8aafbdd9610dfcb62788e93b42571873747b6511",
+        "LICENSE.txt": "946c9835d8034d24404f8cfec5f4654cee5dad17e944afc3d06d742cf2882831"
+      },
+      "required_notices": [
+        "LICENSE.txt"
+      ],
+      "changes": [
+        "Redirect API-compatible chrono consumers to maintained sad-chrono 0.4.48 (RUSTSEC-2026-0543)"
+      ],
+      "sdk_dependency": "chrono",
+      "license_git_blob": "480fdf7e47e0ea82eb5363bb52ef3b76ba41ba67"
+    }
   },
   "unchanged_primitives": {
     "elliptic-curve-xmd/src/expand_msg.rs": "7615b8d2ba958a6d11d0f50143b9c2aa78649ea7c2dd87d16f2da4cf09578e50",

@@ -110,7 +110,7 @@ optional = true
 default-features = false
 
 [dependencies.curve25519-dalek]
-version = "4"
+version = "5.1"
 features = ["zeroize"]
 optional = true
 default-features = false
