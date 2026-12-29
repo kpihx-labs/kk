@@ -172,7 +172,7 @@
       "registry_version": "0.37.0",
       "path_in_vcs": "",
       "directory": "rusqlite-0.37.0",
-      "upstream_tree_sha256": "5ee59065186806b8c2c6cdc31a0b7ea49dca3a58f929d8ad37b15cfc34b5f405",
+      "upstream_tree_sha256": "4e60cf12b2dd834455d1766cd9e98d79c73d2e4c71d8300f4614c2f3c76b998c",
       "reviewed_files": {
         "Cargo.toml": "f6226f3d8b5748c54b02645c26b1c5dbedf87d3851815099dea13193c6a56135",
         "LICENSE": "c10c1f27337546471e5f7e4e97fdd398b35b9d4e126115dcd22de8d8e65abf6f"
