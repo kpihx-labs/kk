@@ -354,12 +354,18 @@ fn validate_package_inner(
         });
     }
     let incoming = KeyPackageIn::tls_deserialize_exact_bytes(bytes).map_err(|_| Error::Protocol)?;
+    #[cfg(kk_overrides)]
     let package = if committed {
         incoming.validate_for_replay(crypto, ProtocolVersion::Mls10)
     } else {
         incoming.validate(crypto, ProtocolVersion::Mls10)
-    }
-    .map_err(|_| Error::Authentication)?;
+    };
+    #[cfg(not(kk_overrides))]
+    let package = {
+        let _ = committed;
+        incoming.validate(crypto, ProtocolVersion::Mls10)
+    };
+    let package = package.map_err(|_| Error::Authentication)?;
     let lifetime = package.life_time();
     if package.ciphersuite() != SUITE
         || package.last_resort()

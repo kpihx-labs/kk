@@ -17,6 +17,11 @@ curl --proto '=https' --proto-redir '=https' --tlsv1.2 -fsSL https://github.com/
 
 Installs for your user without sudo, services or PATH changes; refuses to replace an existing `kk`. Add a tag to the `gh` command or download a tagged script when you need a fixed version. This simple path checks HTTPS release checksums, not Sigstore provenance; explicit version/commit verification is a separate [advanced installation path](https://github.com/kpihx-labs/kk/blob/main/docs/installers.md).
 
+**Cargo (any Rust platform)**: the `k-k` crate installs the `kk` CLI.
+```sh
+cargo install k-k
+```
+
 **Already have the binary archive?** Open a terminal in its extracted directory:
 
 ```sh

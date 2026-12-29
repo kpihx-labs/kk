@@ -1,13 +1,25 @@
 [package]
-name = "kk"
+name = "k-k"
 version = "1.0.2"
 edition = "2024"
 description = "Local-first communication primitives between trusted devices"
 repository = "https://github.com/kpihx-labs/kk"
 homepage = "https://github.com/kpihx-labs/kk"
-license = "BUSL-1.1"
-publish = false
-include = ["/src/**/*.rs", "/src/ui/assets/*", "/tests/**/*.rs", "/tests/*.mjs", "/tests/*.cjs", "/tests/test_release.py", "/tests/test_docs.py", "/scripts/*.py", "/third_party/**", "/Makefile", "/rust-toolchain.toml", "/lab/control_node.rs", "/lab/room_fixture.rs", "/lab/scoped_pairing.rs", "/Cargo.toml", "/Cargo.lock", "/LICENSE", "/README.md", "/CONTRACT.md", "/CHANGELOG.md", "/docs/*.md"]
+documentation = "https://github.com/kpihx-labs/kk/blob/main/docs/index.md"
+license-file = "LICENSE"
+readme = "README.md"
+keywords = ["encrypted", "communication", "local-first", "p2p", "cli"]
+categories = ["command-line-utilities", "network-programming", "cryptography"]
+publish = true
+include = ["/src/**/*.rs", "/src/ui/assets/*", "/tests/**/*.rs", "/tests/*.mjs", "/tests/*.cjs", "/tests/test_release.py", "/tests/test_docs.py", "/scripts/*.py", "/third_party/**", "/Makefile", "/rust-toolchain.toml", "/build.rs", "/lab/control_node.rs", "/lab/room_fixture.rs", "/lab/scoped_pairing.rs", "/Cargo.toml", "/Cargo.lock", "/LICENSE", "/README.md", "/CONTRACT.md", "/CHANGELOG.md", "/docs/*.md"]
+
+[lib]
+name = "kk"
+path = "src/lib.rs"
+
+[[bin]]
+name = "kk"
+path = "src/main.rs"
 
 [package.metadata.kk]
 contract-version = "0.8.0"
@@ -68,7 +80,7 @@ nix = { version = "=0.31.3", path = "third_party/overrides/nix-0.31.3", default-
 
 [target.'cfg(windows)'.dependencies]
 win-authorization-sys = { version = "=0.1.0", path = "third_party/overrides/win-authorization-sys-0.1.0" }
-windows-namespace-request-sys = { version = "=0.5.1", path = "third_party/overrides/windows-namespace-request-sys-0.5.1", features = ["tokio-pipe"] }
+windows-namespace-request-sys = { version = "=0.5.1", path = "third_party/overrides/windows-namespace-request-sys-0.5.1" }
 
 [target.'cfg(unix)'.dev-dependencies]
 nix = { version = "=0.31.3", path = "third_party/overrides/nix-0.31.3", default-features = false, features = ["process"] }

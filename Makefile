@@ -40,7 +40,7 @@ help: ## Show available tasks
 
 check: ## Validate offline with local loopback network tests
 	$(MAKE) python-check
-	cargo fmt --package kk -- --check
+	cargo fmt --package k-k -- --check
 	CARGO_INCREMENTAL=0 cargo clippy --offline --locked --all-targets -- -D warnings
 	$(MAKE) rust-test
 	cargo test --offline --locked --doc
@@ -116,7 +116,7 @@ build: ## Build the release CLI
 	cargo build --offline --locked --release
 
 fmt: ## Format Rust source
-	cargo fmt --package kk
+	cargo fmt --package k-k
 
 run: ## Show CLI help
 	cargo run --offline --locked -- --help

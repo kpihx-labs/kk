@@ -27,6 +27,22 @@ mod prepared;
 const CONTROL_AAD: &[u8] = b"K&K room control v1";
 const TEXT_AAD: &[u8] = b"K&K room text v1";
 
+// Registry OpenMLS and the local reviewed override differ in how a processed
+// message exposes the sender's leaf index; both forms carry the same value.
+trait LeafIndex {
+    fn leaf_index(self) -> LeafNodeIndex;
+}
+impl LeafIndex for LeafNodeIndex {
+    fn leaf_index(self) -> LeafNodeIndex {
+        self
+    }
+}
+impl LeafIndex for &LeafNodeIndex {
+    fn leaf_index(self) -> LeafNodeIndex {
+        *self
+    }
+}
+
 #[derive(Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
 struct Pending {
@@ -479,18 +495,24 @@ impl Group {
             return Err(Error::Protocol);
         }
         let message = protocol(wire, ContentType::Commit)?;
+        #[cfg(kk_overrides)]
         let processed = if accepted_replay {
             self.state
                 .process_message_for_replay(&self.actor.provider, message)
         } else {
             self.state.process_message(&self.actor.provider, message)
-        }
-        .map_err(|_| Error::Authentication)?;
+        };
+        #[cfg(not(kk_overrides))]
+        let processed = {
+            let _ = accepted_replay;
+            self.state.process_message(&self.actor.provider, message)
+        };
+        let processed = processed.map_err(|_| Error::Authentication)?;
         if processed.aad() != CONTROL_AAD {
             return Err(Error::Protocol);
         }
         let sender = match processed.sender() {
-            Sender::Member(index) => *index,
+            Sender::Member(index) => index.leaf_index(),
             _ => return Err(Error::Denied),
         };
         let committer = self.member(sender)?.clone();
