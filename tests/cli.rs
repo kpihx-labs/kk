@@ -180,12 +180,15 @@ fn two_cli_processes_exchange_an_authenticated_message() {
     };
 
     let root = support::private_root();
+    let profile = root.path().join("profile");
     let a = root.path().join("a");
     let b = root.path().join("b");
     kk::Identity::create(&a).unwrap();
     kk::Identity::create(&b).unwrap();
     let mut receiver = Command::new(env!("CARGO_BIN_EXE_kk"))
-        .args(["receive", "--bind", "127.0.0.1:0", "--identity"])
+        .args(["receive", "--profile"])
+        .arg(&profile)
+        .args(["--bind", "127.0.0.1:0", "--identity"])
         .arg(&b)
         .arg("--peer")
         .arg(a.join("certificate.der"))
@@ -200,9 +203,13 @@ fn two_cli_processes_exchange_an_authenticated_message() {
     let address = readiness
         .trim()
         .strip_prefix("LISTENING ")
-        .expect("listener readiness");
+        .unwrap_or_else(|| {
+            panic!("listener readiness: {readiness:?}");
+        });
     let sent = Command::new(env!("CARGO_BIN_EXE_kk"))
-        .args(["send", address, "--identity"])
+        .args(["send", address, "--profile"])
+        .arg(&profile)
+        .args(["--identity"])
         .arg(&a)
         .arg("--peer")
         .arg(b.join("certificate.der"))

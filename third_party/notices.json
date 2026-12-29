@@ -328,6 +328,152 @@
     ],
     "wtf-string@0.1.0": [
       "licenses/MikeGrier-windows-threadpool-sys-329972496de0/LICENSE"
+    ],
+    "crabgrind@0.4.0": [
+      "licenses/2dav-crabgrind-ea38389bdf07/LICENSE/MIT.LICENSE",
+      "licenses/2dav-crabgrind-ea38389bdf07/LICENSE/cachegrind.h.LICENSE",
+      "licenses/2dav-crabgrind-ea38389bdf07/LICENSE/callgrind.h.LICENSE",
+      "licenses/2dav-crabgrind-ea38389bdf07/LICENSE/dhat.h.LICENSE",
+      "licenses/2dav-crabgrind-ea38389bdf07/LICENSE/drd.h.LICENSE",
+      "licenses/2dav-crabgrind-ea38389bdf07/LICENSE/helgrind.h.LICENSE",
+      "licenses/2dav-crabgrind-ea38389bdf07/LICENSE/memcheck.h.LICENSE",
+      "licenses/2dav-crabgrind-ea38389bdf07/LICENSE/valgrind.h.LICENSE"
+    ],
+    "hpke-rs@0.8.3": [
+      "licenses/celabshq-libcrux-42d68bd49b24/LICENSE",
+      "licenses/celabshq-libcrux-42d68bd49b24/LICENSE-MIT"
+    ],
+    "hpke-rs-crypto@0.8.1": [
+      "licenses/celabshq-libcrux-42d68bd49b24/LICENSE",
+      "licenses/celabshq-libcrux-42d68bd49b24/LICENSE-MIT"
+    ],
+    "hpke-rs-libcrux@0.8.3": [
+      "licenses/celabshq-libcrux-42d68bd49b24/LICENSE",
+      "licenses/celabshq-libcrux-42d68bd49b24/LICENSE-MIT"
+    ],
+    "hpke-rs-rust-crypto@0.8.1": [
+      "licenses/celabshq-libcrux-42d68bd49b24/LICENSE",
+      "licenses/celabshq-libcrux-42d68bd49b24/LICENSE-MIT"
+    ],
+    "libcrux-aead@0.0.12": [
+      "licenses/cryspen-libcrux-42d68bd49b24/LICENSE",
+      "licenses/cryspen-libcrux-42d68bd49b24/LICENSE-MIT"
+    ],
+    "libcrux-aes@0.0.12": [
+      "licenses/cryspen-libcrux-42d68bd49b24/LICENSE",
+      "licenses/cryspen-libcrux-42d68bd49b24/LICENSE-MIT"
+    ],
+    "libcrux-chacha20poly1305@0.0.12": [
+      "licenses/cryspen-libcrux-42d68bd49b24/LICENSE",
+      "licenses/cryspen-libcrux-42d68bd49b24/LICENSE-MIT"
+    ],
+    "libcrux-curve25519@0.0.11": [
+      "licenses/cryspen-libcrux-42d68bd49b24/LICENSE",
+      "licenses/cryspen-libcrux-42d68bd49b24/LICENSE-MIT"
+    ],
+    "libcrux-ecdh@0.0.11": [
+      "licenses/cryspen-libcrux-42d68bd49b24/LICENSE",
+      "licenses/cryspen-libcrux-42d68bd49b24/LICENSE-MIT"
+    ],
+    "libcrux-ecdsa@0.0.10": [
+      "licenses/cryspen-libcrux-42d68bd49b24/LICENSE",
+      "licenses/cryspen-libcrux-42d68bd49b24/LICENSE-MIT"
+    ],
+    "libcrux-hacl-rs@0.0.7": [
+      "licenses/cryspen-libcrux-42d68bd49b24/LICENSE",
+      "licenses/cryspen-libcrux-42d68bd49b24/LICENSE-MIT"
+    ],
+    "libcrux-hacl-rs@0.0.8": [
+      "licenses/cryspen-libcrux-42d68bd49b24/LICENSE",
+      "licenses/cryspen-libcrux-42d68bd49b24/LICENSE-MIT"
+    ],
+    "libcrux-hkdf@0.0.11": [
+      "licenses/cryspen-libcrux-42d68bd49b24/LICENSE",
+      "licenses/cryspen-libcrux-42d68bd49b24/LICENSE-MIT"
+    ],
+    "libcrux-hmac@0.0.11": [
+      "licenses/cryspen-libcrux-42d68bd49b24/LICENSE",
+      "licenses/cryspen-libcrux-42d68bd49b24/LICENSE-MIT"
+    ],
+    "libcrux-hmac-drbg@0.0.4": [
+      "licenses/cryspen-libcrux-42d68bd49b24/LICENSE",
+      "licenses/cryspen-libcrux-42d68bd49b24/LICENSE-MIT"
+    ],
+    "libcrux-intrinsics@0.0.11": [
+      "licenses/cryspen-libcrux-42d68bd49b24/LICENSE",
+      "licenses/cryspen-libcrux-42d68bd49b24/LICENSE-MIT"
+    ],
+    "libcrux-kem@0.0.12": [
+      "licenses/cryspen-libcrux-42d68bd49b24/LICENSE",
+      "licenses/cryspen-libcrux-42d68bd49b24/LICENSE-MIT"
+    ],
+    "libcrux-macros@0.0.5": [
+      "licenses/cryspen-libcrux-42d68bd49b24/LICENSE",
+      "licenses/cryspen-libcrux-42d68bd49b24/LICENSE-MIT"
+    ],
+    "libcrux-ml-kem@0.0.13": [
+      "licenses/cryspen-libcrux-42d68bd49b24/LICENSE",
+      "licenses/cryspen-libcrux-42d68bd49b24/LICENSE-MIT"
+    ],
+    "libcrux-p256@0.0.10": [
+      "licenses/cryspen-libcrux-42d68bd49b24/LICENSE",
+      "licenses/cryspen-libcrux-42d68bd49b24/LICENSE-MIT"
+    ],
+    "libcrux-p256@0.0.11": [
+      "licenses/cryspen-libcrux-42d68bd49b24/LICENSE",
+      "licenses/cryspen-libcrux-42d68bd49b24/LICENSE-MIT"
+    ],
+    "libcrux-platform@0.0.5": [
+      "licenses/cryspen-libcrux-42d68bd49b24/LICENSE",
+      "licenses/cryspen-libcrux-42d68bd49b24/LICENSE-MIT"
+    ],
+    "libcrux-poly1305@0.0.9": [
+      "licenses/cryspen-libcrux-42d68bd49b24/LICENSE",
+      "licenses/cryspen-libcrux-42d68bd49b24/LICENSE-MIT"
+    ],
+    "libcrux-secrets@0.0.8": [
+      "licenses/cryspen-libcrux-42d68bd49b24/LICENSE",
+      "licenses/cryspen-libcrux-42d68bd49b24/LICENSE-MIT"
+    ],
+    "libcrux-secrets@0.0.9": [
+      "licenses/cryspen-libcrux-42d68bd49b24/LICENSE",
+      "licenses/cryspen-libcrux-42d68bd49b24/LICENSE-MIT"
+    ],
+    "libcrux-sha2@0.0.10": [
+      "licenses/cryspen-libcrux-42d68bd49b24/LICENSE",
+      "licenses/cryspen-libcrux-42d68bd49b24/LICENSE-MIT"
+    ],
+    "libcrux-sha2@0.0.11": [
+      "licenses/cryspen-libcrux-42d68bd49b24/LICENSE",
+      "licenses/cryspen-libcrux-42d68bd49b24/LICENSE-MIT"
+    ],
+    "libcrux-sha3@0.0.13": [
+      "licenses/cryspen-libcrux-42d68bd49b24/LICENSE",
+      "licenses/cryspen-libcrux-42d68bd49b24/LICENSE-MIT"
+    ],
+    "libcrux-traits@0.0.10": [
+      "licenses/cryspen-libcrux-42d68bd49b24/LICENSE",
+      "licenses/cryspen-libcrux-42d68bd49b24/LICENSE-MIT"
+    ],
+    "libcrux-traits@0.0.11": [
+      "licenses/cryspen-libcrux-42d68bd49b24/LICENSE",
+      "licenses/cryspen-libcrux-42d68bd49b24/LICENSE-MIT"
+    ],
+    "openmls_serialization_helpers@0.1.1": [
+      "licenses/openmls-openmls-3a3e35de3fee/LICENSE"
+    ],
+    "openraft@0.9.26": [
+      "licenses/datafuselabs-openraft-8815cdba2826/LICENSE-APACHE",
+      "licenses/datafuselabs-openraft-8815cdba2826/LICENSE-MIT"
+    ],
+    "openraft-macros@0.9.26": [
+      "licenses/datafuselabs-openraft-8815cdba2826/LICENSE-APACHE",
+      "licenses/datafuselabs-openraft-8815cdba2826/LICENSE-MIT"
+    ],
+    "r-efi@7.2.0": [
+      "licenses/r-efi-r-efi-7e1b0322d31d/README.md",
+      "licenses/r-efi-r-efi-7e1b0322d31d/AUTHORS",
+      "licenses/spdx-license-list-data-31ba1a50e539/Apache-2.0.txt"
     ]
   },
   "selections": {
